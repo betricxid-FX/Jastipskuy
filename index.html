@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>JASTIPSKUY - Jasa Titip Desa #Magerjastipbae</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #f1f5f9;
+      overscroll-behavior-y: none;
+    }
+    /* Custom Scrollbar Hide */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animasi Splash Logo */
+    @keyframes popBounce {
+      0% { transform: scale(0.4); opacity: 0; }
+      60% { transform: scale(1.08); opacity: 1; }
+      80% { transform: scale(0.96); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    @keyframes slideUpFade {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-logo {
+      animation: popBounce 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-ring {
+      animation: pulseRing 1.6s infinite ease-out;
+    }
+    .animate-slide-up {
+      animation: slideUpFade 0.5s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- CONTAINER UTAMA MOBILE-FIRST -->
+  <div id="app-wrapper" class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-2xl relative overflow-x-hidden flex flex-col">
+
+    <!-- 1. SPLASH SCREEN ANIMASI LOGO -->
+    <div id="splash-screen" class="fixed inset-0 z-50 max-w-md mx-auto bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-800 flex flex-col items-center justify-center text-white transition-opacity duration-500">
+      <div class="relative flex items-center justify-center mb-5">
+        <div class="absolute w-28 h-28 rounded-3xl bg-white/25 animate-ring"></div>
+        <div class="w-24 h-24 bg-white rounded-3xl shadow-2xl flex items-center justify-center animate-logo relative z-10">
+          <!-- LOGO PROFESIONAL JASTIPSKUY -->
+          <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="18" width="48" height="38" rx="12" fill="#059669"/>
+            <path d="M22 18V14C22 9.58172 25.5817 6 30 6H34C38.4183 6 42 9.58172 42 14V18" stroke="#F59E0B" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M22 33L29 40L43 26" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="49" cy="15" r="6" fill="#F59E0B"/>
+          </svg>
+        </div>
+      </div>
+      <h1 class="text-3xl font-extrabold tracking-tight animate-slide-up">JASTIP<span class="text-amber-300">SKUY</span></h1>
+      <p class="text-emerald-100 text-xs mt-1.5 font-medium tracking-wide animate-slide-up">#Magerjastipbae • Jasa Titip Desa</p>
+      <div class="mt-8 w-36 h-1.5 bg-white/20 rounded-full overflow-hidden">
+        <div id="splash-bar" class="h-full bg-amber-400 rounded-full transition-all duration-1000 w-0"></div>
+      </div>
+    </div>
+
+    <!-- 2. HALAMAN LOGIN WHATSAPP -->
+    <div id="login-screen" class="hidden fixed inset-0 z-40 max-w-md mx-auto bg-slate-50 flex flex-col justify-between p-6 overflow-y-auto">
+      <div class="mt-8">
+        <!-- Logo Header -->
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-600/30">
+            <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="18" width="48" height="38" rx="12" fill="#FFFFFF"/>
+              <path d="M22 18V14C22 9.58172 25.5817 6 30 6H34C38.4183 6 42 9.58172 42 14V18" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+              <path d="M22 33L29 40L43 26" stroke="#059669" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-extrabold text-slate-900 leading-none">JASTIP<span class="text-emerald-600">SKUY</span></h2>
+            <span class="text-xs text-slate-500 font-medium">Layanan Titip Beli Warga Desa</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+          <h3 class="text-lg font-bold text-slate-800">Masuk dengan WhatsApp</h3>
+          <p class="text-xs text-slate-500 mt-1 mb-5">Masukkan nama dan nomor WhatsApp aktif Anda untuk memudahkan kurir mengantar pesanan.</p>
+
+          <form id="login-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap / Panggilan</label>
+              <input type="text" id="login-name" required placeholder="Contoh: Kang Budi / Teh Siti"
+                class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nomor WhatsApp</label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold text-emerald-600">+62</span>
+                <input type="tel" id="login-wa" required placeholder="81234567890"
+                  class="w-full pl-14 pr-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat / Blok / RT-RW Desa</label>
+              <input type="text" id="login-address" required placeholder="Contoh: Blok Krajan RT 02 / RW 01"
+                class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition" />
+            </div>
+
+            <button type="submit"
+              class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold text-sm shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 transition mt-2">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              Masuk Sekarang
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="text-center py-4">
+        <p class="text-xs font-bold text-slate-400">@JASTIPSKUY</p>
+        <p class="text-[11px] text-emerald-600 font-semibold">#Magerjastipbae</p>
+      </div>
+    </div>
+
+    <!-- 3. HALAMAN UTAMA APLIKASI -->
+    <div id="main-screen" class="hidden flex-1 flex flex-col pb-28">
+      
+      <!-- HEADER / NAVBAR -->
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-100 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <!-- Logo Brand -->
+          <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-700 rounded-2xl flex items-center justify-center shadow-md shadow-emerald-600/20">
+            <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="18" width="48" height="38" rx="12" fill="#FFFFFF"/>
+              <path d="M22 18V14C22 9.58172 25.5817 6 30 6H34C38.4183 6 42 9.58172 42 14V18" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+              <path d="M22 33L29 40L43 26" stroke="#059669" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1">
+              <h1 class="text-lg font-extrabold tracking-tight text-slate-900">JASTIP<span class="text-emerald-600">SKUY</span></h1>
+              <span class="text-[10px] font-bold bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-md">DESA</span>
+            </div>
+            <p id="user-greeting" class="text-[11px] text-slate-500 truncate max-w-[170px]">Halo, Warga!</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Tombol Profil User -->
+          <button onclick="openUserModal()" title="Profil Saya" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          </button>
+          <!-- Tombol Login Admin -->
+          <button onclick="openAdminGate()" title="Panel Admin" class="w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 flex items-center justify-center text-emerald-700 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- BANNER SLIDER OTOMATIS (3 DETIK) -->
+      <section class="px-4 pt-4">
+        <div class="relative w-full h-40 rounded-3xl overflow-hidden shadow-md bg-emerald-900">
+          <div id="banner-track" class="flex h-full transition-transform duration-500 ease-out">
+            <!-- Slide diisi lewat JS -->
+          </div>
+          <!-- Indikator Dots -->
+          <div id="banner-dots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-1.5 bg-black/25 backdrop-blur-sm px-2.5 py-1 rounded-full">
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 GRID KATEGORI SEJAJAR (SUDUT MEMBULAT) -->
+      <section class="px-4 pt-5">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Kategori Layanan</h2>
+          <button onclick="filterCategory('all')" id="reset-filter-btn" class="hidden text-xs font-bold text-emerald-600">Tampilkan Semua</button>
+        </div>
+        <div class="grid grid-cols-4 gap-2.5">
+          <!-- Grid 1: Makanan -->
+          <button onclick="selectCategory('makanan')" id="cat-makanan"
+            class="cat-btn group flex flex-col items-center justify-center p-2.5 rounded-2xl bg-white border border-slate-100 shadow-sm hover:border-emerald-400 active:scale-95 transition">
+            <div class="w-11 h-11 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
+              <!-- Ikon Makanan -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" class="hidden"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13h18M5 13a7 7 0 0114 0M6 17h12a2 2 0 002-2v-2H4v2a2 2 0 002 2zM9 6h6"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold text-slate-700 text-center leading-tight">Makanan</span>
+          </button>
+
+          <!-- Grid 2: Minuman -->
+          <button onclick="selectCategory('minuman')" id="cat-minuman"
+            class="cat-btn group flex flex-col items-center justify-center p-2.5 rounded-2xl bg-white border border-slate-100 shadow-sm hover:border-emerald-400 active:scale-95 transition">
+            <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
+              <!-- Ikon Minuman -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l1 4H8l1-4zM7 7h10l-1.2 12.2A2 2 0 0113.81 21h-3.62a2 2 0 01-1.99-1.8L7 7zM12 3v4m-2 5h4"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold text-slate-700 text-center leading-tight">Minuman</span>
+          </button>
+
+          <!-- Grid 3: Isi Sendiri (Custom Request) -->
+          <button onclick="openCustomModal()" id="cat-custom"
+            class="cat-btn group flex flex-col items-center justify-center p-2.5 rounded-2xl bg-white border border-slate-100 shadow-sm hover:border-emerald-400 active:scale-95 transition">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
+              <!-- Ikon Isi Sendiri / Catatan -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold text-slate-700 text-center leading-tight">Isi Sendiri</span>
+          </button>
+
+          <!-- Grid 4: Info Admin / Kurir -->
+          <button onclick="openCourierModal()" id="cat-info"
+            class="cat-btn group flex flex-col items-center justify-center p-2.5 rounded-2xl bg-white border border-slate-100 shadow-sm hover:border-emerald-400 active:scale-95 transition">
+            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
+              <!-- Ikon Kurir / Info -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold text-slate-700 text-center leading-tight">Info Kurir</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PENCARIAN CEPAT -->
+      <section class="px-4 pt-4">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+          <input type="text" id="search-input" oninput="renderProducts()" placeholder="Cari jajanan, seblak, es teh, dll..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm" />
+        </div>
+      </section>
+
+      <!-- DAFTAR PRODUK JASTIP -->
+      <section class="px-4 pt-4 flex-1">
+        <div class="flex items-center justify-between mb-3">
+          <h2 id="product-section-title" class="text-sm font-extrabold text-slate-800">Menu Rekomendasi Desa</h2>
+          <span id="product-count" class="text-[11px] font-semibold text-slate-400">0 item</span>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-2 gap-3">
+          <!-- Card Produk di-render oleh JS -->
+        </div>
+      </section>
+
+      <!-- WATERMARK & CAPTION FOOTER -->
+      <footer class="mt-10 mb-4 text-center px-4">
+        <div class="inline-flex flex-col items-center justify-center px-5 py-3 rounded-2xl bg-white border border-slate-100 shadow-sm">
+          <span class="text-xs font-extrabold tracking-wider text-slate-700">@JASTIPSKUY</span>
+          <span class="text-xs font-bold text-emerald-600 mt-0.5">#Magerjastipbae</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 4. FLOATING BAR KERANJANG & CHECKOUT WA -->
+    <div id="cart-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-[410px] z-30">
+      <div onclick="openCartModal()" class="cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 rounded-2xl shadow-xl shadow-emerald-700/30 flex items-center justify-between transition active:scale-[0.99]">
+        <div class="flex items-center gap-3">
+          <div class="relative w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-amber-400 text-slate-900 text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+          </div>
+          <div>
+            <p class="text-[11px] text-emerald-100 font-medium">Total Titipan</p>
+            <p id="cart-total-bar" class="text-sm font-extrabold">Rp 0</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 bg-white text-emerald-700 px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-sm">
+          <span>Lihat & Pesan</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- MODAL 1: ISI SENDIRI (CUSTOM TITIPAN) -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 animate-slide-up">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-800">Titip Beli Bebas (Isi Sendiri)</h3>
+            <p class="text-xs text-slate-500">Tulis barang/makanan di luar daftar menu</p>
+          </div>
+          <button onclick="closeModal('custom-modal')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-bold">✕</button>
+        </div>
+        <form id="custom-form" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Barang / Makanan Titipan</label>
+            <input type="text" id="custom-name" required placeholder="Contoh: Seblak Teh Euis / Pulsa 10rb / Gas 3kg"
+              class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Perkiraan Harga Satuan (Rp)</label>
+            <input type="number" id="custom-price" required placeholder="Contoh: 15000"
+              class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan (Opsional)</label>
+            <input type="text" id="custom-note" placeholder="Contoh: Pedas sedang, belinya di warung pertigaan"
+              class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 hover:bg-emerald-700 transition">
+            + Masukkan ke Keranjang
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 2: INFO ADMIN / KURIR -->
+    <div id="courier-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 animate-slide-up">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-extrabold text-slate-800">Info Admin & Kurir Desa</h3>
+          <button onclick="closeModal('courier-modal')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-bold">✕</button>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex items-center gap-3.5 mb-4">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-xl shadow">
+            JS
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-emerald-200 text-emerald-800">Kurir Resmi</span>
+            <h4 id="info-courier-name" class="text-base font-extrabold text-slate-800 mt-0.5">Admin JastipSkuy</h4>
+            <p id="info-courier-wa" class="text-xs text-slate-600 font-medium">+62 831-1656-904</p>
+          </div>
+        </div>
+        <div class="space-y-2.5 text-xs text-slate-600 bg-slate-50 p-4 rounded-2xl border border-slate-100 mb-5">
+          <div class="flex justify-between">
+            <span class="text-slate-400">Jam Operasional:</span>
+            <span id="info-hours" class="font-bold text-slate-700">08.00 - 21.00 WIB</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Tarif Ongkir Desa:</span>
+            <span id="info-fee" class="font-bold text-emerald-600">Mulai Rp 3.000 - Rp 5.000</span>
+          </div>
+          <div class="pt-2 border-t border-slate-200/70">
+            <span class="text-slate-400 block mb-1">Catatan Layanan:</span>
+            <p id="info-desc" class="font-medium text-slate-700 leading-relaxed">Siap antar jemput jajanan, sembako, paket, dan kebutuhan warga se-Desa dengan cepat & amanah!</p>
+          </div>
+        </div>
+        <button onclick="chatCourierDirect()" class="w-full py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25">
+          Chat WhatsApp Admin / Kurir
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL 3: KERANJANG BELANJA & CHECKOUT WHATSAPP -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 max-h-[88vh] flex flex-col animate-slide-up">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-800">Keranjang Titipan</h3>
+            <p class="text-xs text-slate-500">Cek pesanan sebelum kirim ke WhatsApp Kurir</p>
+          </div>
+          <button onclick="closeModal('cart-modal')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-bold">✕</button>
+        </div>
+
+        <div id="cart-items-list" class="flex-1 overflow-y-auto py-4 space-y-3 no-scrollbar">
+          <!-- Item keranjang di-render JS -->
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 space-y-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Alamat Pengantaran</label>
+            <input type="text" id="checkout-address" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium" />
+          </div>
+          <div class="flex items-center justify-between bg-slate-50 p-3.5 rounded-2xl">
+            <div>
+              <span class="text-xs text-slate-500 block">Total Estimasi Belanja</span>
+              <span class="text-[10px] text-amber-600 font-semibold">*Belum termasuk ongkir desa</span>
+            </div>
+            <span id="cart-modal-total" class="text-lg font-extrabold text-emerald-700">Rp 0</span>
+          </div>
+          <button onclick="checkoutToWhatsApp()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 transition">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            Pesan Sekarang via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 4: PROFIL USER -->
+    <div id="user-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-3xl p-6 animate-slide-up">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-extrabold text-slate-800">Akun Warga</h3>
+          <button onclick="closeModal('user-modal')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-bold">✕</button>
+        </div>
+        <div class="space-y-2 text-xs bg-slate-50 p-4 rounded-2xl mb-4">
+          <p><span class="text-slate-400">Nama:</span> <strong id="prof-name" class="text-slate-800"></strong></p>
+          <p><span class="text-slate-400">No. WA:</span> <strong id="prof-wa" class="text-slate-800"></strong></p>
+          <p><span class="text-slate-400">Alamat:</span> <strong id="prof-addr" class="text-slate-800"></strong></p>
+        </div>
+        <button onclick="logoutUser()" class="w-full py-3 rounded-2xl bg-rose-50 text-rose-600 font-bold text-xs hover:bg-rose-100 transition">
+          Ganti Akun / Keluar
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL 5: GATE PIN ADMIN -->
+    <div id="admin-gate-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-xs rounded-3xl p-6 text-center animate-slide-up">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <h3 class="text-base font-extrabold text-slate-800">Login Admin JastipSkuy</h3>
+        <p class="text-[11px] text-slate-400 mt-1 mb-4">Masukkan PIN Admin (Default: 1234)</p>
+        <input type="password" id="admin-pin-input" maxlength="6" placeholder="••••"
+          class="w-full text-center tracking-[0.5em] font-extrabold text-lg py-3 rounded-2xl bg-slate-50 border border-slate-200 mb-4 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <div class="flex gap-2">
+          <button onclick="closeModal('admin-gate-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">Batal</button>
+          <button onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">Masuk</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 6: PANEL ADMIN LENGKAP (PRODUK, BANNER, PENGATURAN KURIR) -->
+    <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-slate-50 max-w-md mx-auto flex flex-col overflow-hidden">
+      <div class="bg-emerald-700 text-white px-4 py-3.5 flex items-center justify-between shadow">
+        <div>
+          <h3 class="text-base font-extrabold">Panel Admin JASTIPSKUY</h3>
+          <p class="text-[11px] text-emerald-200">Kelola Menu, Banner & Info Kurir</p>
+        </div>
+        <button onclick="closeModal('admin-panel-modal')" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold">Tutup</button>
+      </div>
+
+      <!-- Tab Navigasi Admin -->
+      <div class="grid grid-cols-3 bg-white border-b border-slate-200 text-xs font-bold">
+        <button onclick="switchAdminTab('produk')" id="tab-btn-produk" class="py-3 text-emerald-600 border-b-2 border-emerald-600">Kelola Produk</button>
+        <button onclick="switchAdminTab('banner')" id="tab-btn-banner" class="py-3 text-slate-400">Banner Slider</button>
+        <button onclick="switchAdminTab('kurir')" id="tab-btn-kurir" class="py-3 text-slate-400">Info & WA</button>
+      </div>
+
+      <!-- Konten Admin -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-5">
+        
+        <!-- TAB 1: KELOLA PRODUK -->
+        <div id="admin-tab-produk" class="space-y-4">
+          <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-100">
+            <h4 id="form-prod-title" class="text-xs font-extrabold uppercase text-emerald-700 mb-3">+ Tambah Produk Baru</h4>
+            <form id="admin-product-form" class="space-y-3">
+              <input type="hidden" id="edit-prod-id" />
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Produk</label>
+                <input type="text" id="prod-name" required placeholder="Contoh: Seblak Komplit" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Harga (Rp)</label>
+                  <input type="number" id="prod-price" required placeholder="12000" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Kategori</label>
+                  <select id="prod-cat" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                    <option value="makanan">Makanan</option>
+                    <option value="minuman">Minuman</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Upload Foto Produk (Dari Galeri HP)</label>
+                <input type="file" id="prod-img-file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700" />
+                <input type="hidden" id="prod-img-base64" />
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">Simpan Produk</button>
+                <button type="button" onclick="resetProductForm()" id="cancel-edit-btn" class="hidden px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">Batal</button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-extrabold text-slate-700 mb-2">Daftar Produk Saat Ini</h4>
+            <div id="admin-product-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: KELOLA BANNER SLIDER -->
+        <div id="admin-tab-banner" class="hidden space-y-4">
+          <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-100">
+            <h4 class="text-xs font-extrabold uppercase text-emerald-700 mb-2">Tambah / Ganti Gambar Banner</h4>
+            <p class="text-[11px] text-slate-500 mb-3">Banner berganti otomatis setiap 3 detik di halaman utama.</p>
+            <form id="admin-banner-form" class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Judul Singkat Promo</label>
+                <input type="text" id="banner-title" required placeholder="Contoh: Gratis Ongkir Hari Jumat!" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Upload Gambar Banner</label>
+                <input type="file" id="banner-img-file" accept="image/*" required class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">+ Tambah ke Slider</button>
+            </form>
+          </div>
+
+          <div id="admin-banner-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- TAB 3: PENGATURAN INFO KURIR & WA -->
+        <div id="admin-tab-kurir" class="hidden">
+          <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-100">
+            <h4 class="text-xs font-extrabold uppercase text-emerald-700 mb-3">Pengaturan WhatsApp & Kurir</h4>
+            <form id="admin-settings-form" class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nomor WhatsApp Admin (Awali 62)</label>
+                <input type="tel" id="set-wa" required placeholder="6281234567890" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Admin / Kurir</label>
+                <input type="text" id="set-name" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Jam Operasional</label>
+                <input type="text" id="set-hours" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Info Tarif Ongkir Desa</label>
+                <input type="text" id="set-fee" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Deskripsi Layanan Kurir</label>
+                <textarea id="set-desc" rows="2" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"></textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Ubah PIN Admin</label>
+                <input type="text" id="set-pin" maxlength="6" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 text-white font-bold text-xs">Simpan Perubahan</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // --- DATA DEFAULT (Tersimpan di LocalStorage agar bisa diedit Admin) ---
+    const DEFAULT_SETTINGS = {
+      adminWa: '6281234567890',
+      courierName: 'Kang Jastip (Admin Desa)',
+      hours: '08.00 - 21.00 WIB',
+      fee: 'Rp 3.000 - Rp 5.000 (Sekitar Desa)',
+      desc: 'Layanan jasa titip makanan, minuman, sembako & keperluan warga desa. Mager keluar rumah? JastipSkuy aja!',
+      pin: '872872'
+    };
+
+    const DEFAULT_BANNERS = [
+      {
+        id: 1,
+        title: 'Mager Keluar Rumah? JastipSkuy Aja!',
+        subtitle: 'Antar cepat ke seluruh pelosok desa',
+        image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 2,
+        title: 'Jajanan Kekinian & Minuman Segar',
+        subtitle: 'Tinggal klik, pesanan langsung meluncur',
+        image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 3,
+        title: 'Bisa Titip Beli Apa Saja!',
+        subtitle: 'Pilih menu Isi Sendiri untuk titipan bebas',
+        image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 101,
+        name: 'Seblak Ceker Pedas',
+        price: 12000,
+        category: 'makanan',
+        image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 102,
+        name: 'Ayam Geprek Sambal Bawang',
+        price: 15000,
+        category: 'makanan',
+        image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 103,
+        name: 'Es Teh Jumbo Manis',
+        price: 5000,
+        category: 'minuman',
+        image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=500&q=80'
+      },
+      {
+        id: 104,
+        name: 'Es Kopi Susu Gula Aren',
+        price: 10000,
+        category: 'minuman',
+        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=80'
+      }
+    ];
+
+    // --- STATE APLIKASI ---
+    let settings = JSON.parse(localStorage.getItem('js_settings')) || DEFAULT_SETTINGS;
+    let banners = JSON.parse(localStorage.getItem('js_banners')) || DEFAULT_BANNERS;
+    let products = JSON.parse(localStorage.getItem('js_products')) || DEFAULT_PRODUCTS;
+    let user = JSON.parse(localStorage.getItem('js_user')) || null;
+    let cart = JSON.parse(localStorage.getItem('js_cart')) || [];
+    let activeCategory = 'all';
+    let currentSlide = 0;
+    let slideInterval = null;
+
+    // Helper Format Rupiah
+    const formatRp = (num) => 'Rp ' + Number(num).toLocaleString('id-ID');
+
+    // --- INISIALISASI & SPLASH SCREEN ---
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        document.getElementById('splash-bar').style.width = '100%';
+      }, 100);
+
+      setTimeout(() => {
+        const splash = document.getElementById('splash-screen');
+        splash.classList.add('opacity-0');
+        setTimeout(() => {
+          splash.classList.add('hidden');
+          checkAuth();
+        }, 500);
+      }, 1700);
+    });
+
+    function checkAuth() {
+      if (!user) {
+        document.getElementById('login-screen').classList.remove('hidden');
+      } else {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('main-screen').classList.remove('hidden');
+        initMainApp();
+      }
+    }
+
+    // --- LOGIN WHATSAPP ---
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('login-name').value.trim();
+      let wa = document.getElementById('login-wa').value.trim().replace(/^0+/, '');
+      const address = document.getElementById('login-address').value.trim();
+
+      user = { name, wa: '62' + wa, address };
+      localStorage.setItem('js_user', JSON.stringify(user));
+      checkAuth();
+    });
+
+    function logoutUser() {
+      localStorage.removeItem('js_user');
+      user = null;
+      closeModal('user-modal');
+      document.getElementById('main-screen').classList.add('hidden');
+      document.getElementById('cart-bar').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    // --- INISIALISASI HALAMAN UTAMA ---
+    function initMainApp() {
+      document.getElementById('user-greeting').textContent = `Halo, ${user.name}!`;
+      document.getElementById('checkout-address').value = user.address;
+      renderBanners();
+      startBannerSlider();
+      renderProducts();
+      updateCartUI();
+      updateCourierInfoUI();
+    }
+
+    // --- BANNER SLIDER OTOMATIS 3 DETIK ---
+    function renderBanners() {
+      const track = document.getElementById('banner-track');
+      const dots = document.getElementById('banner-dots');
+      track.innerHTML = '';
+      dots.innerHTML = '';
+
+      banners.forEach((b, idx) => {
+        track.innerHTML += `
+          <div class="w-full h-full flex-shrink-0 relative">
+            <img src="${b.image}" alt="${b.title}" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex flex-col justify-end p-4 text-white">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-500/90 w-fit px-2 py-0.5 rounded-md mb-1">Promo Desa</span>
+              <h3 class="text-sm font-extrabold leading-snug">${b.title}</h3>
+              ${b.subtitle ? `<p class="text-[11px] text-slate-200">${b.subtitle}</p>` : ''}
+            </div>
+          </div>
+        `;
+        dots.innerHTML += `
+          <button onclick="goToSlide(${idx})" class="h-1.5 rounded-full transition-all ${idx === currentSlide ? 'w-5 bg-amber-400' : 'w-1.5 bg-white/60'}"></button>
+        `;
+      });
+    }
+
+    function startBannerSlider() {
+      if (slideInterval) clearInterval(slideInterval);
+      slideInterval = setInterval(() => {
+        if (banners.length <= 1) return;
+        currentSlide = (currentSlide + 1) % banners.length;
+        updateSlidePosition();
+      }, 3000); // Berganti otomatis setiap 3 detik
+    }
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      updateSlidePosition();
+      startBannerSlider();
+    }
+
+    function updateSlidePosition() {
+      const track = document.getElementById('banner-track');
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      renderBanners();
+    }
+
+    // --- KATEGORI & FILTER PRODUK ---
+    function selectCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-emerald-500', 'bg-emerald-50/50');
+      });
+      const activeBtn = document.getElementById(`cat-${cat}`);
+      if (activeBtn) activeBtn.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-50/50');
+
+      document.getElementById('reset-filter-btn').classList.remove('hidden');
+      document.getElementById('product-section-title').textContent =
+        cat === 'makanan' ? 'Kategori: Makanan' : 'Kategori: Minuman';
+      renderProducts();
+    }
+
+    function filterCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-emerald-500', 'bg-emerald-50/50');
+      });
+      document.getElementById('reset-filter-btn').classList.add('hidden');
+      document.getElementById('product-section-title').textContent = 'Menu Rekomendasi Desa';
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const keyword = document.getElementById('search-input').value.toLowerCase();
+
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(keyword);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById('product-count').textContent = `${filtered.length} item`;
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-2 text-center py-10 bg-white rounded-3xl border border-slate-100 p-4">
+            <p class="text-xs font-bold text-slate-500">Menu tidak ditemukan.</p>
+            <button onclick="openCustomModal()" class="mt-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">+ Gunakan Fitur Isi Sendiri</button>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(p => {
+        const inCart = cart.find(c => c.id === p.id);
+        const qty = inCart ? inCart.qty : 0;
+
+        grid.innerHTML += `
+          <div class="bg-white rounded-3xl p-2.5 shadow-sm border border-slate-100 flex flex-col justify-between">
+            <div>
+              <div class="relative w-full h-28 rounded-2xl overflow-hidden bg-slate-100 mb-2.5">
+                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
+                <span class="absolute top-2 left-2 text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-lg bg-white/90 text-slate-700 shadow-xs">
+                  ${p.category}
+                </span>
+              </div>
+              <h3 class="text-xs font-bold text-slate-800 line-clamp-2 leading-snug px-1">${p.name}</h3>
+              <p class="text-sm font-extrabold text-emerald-600 mt-1 px-1">${formatRp(p.price)}</p>
+            </div>
+
+            <div class="mt-3 px-1">
+              ${qty === 0 ? `
+                <button onclick="addToCart(${p.id})" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white font-bold text-xs transition flex items-center justify-center gap-1">
+                  <span>+ Tambah</span>
+                </button>
+              ` : `
+                <div class="flex items-center justify-between bg-emerald-600 text-white rounded-xl p-1">
+                  <button onclick="changeQty(${p.id}, -1)" class="w-7 h-7 rounded-lg bg-white/20 font-extrabold text-sm flex items-center justify-center">-</button>
+                  <span class="text-xs font-extrabold">${qty}</span>
+                  <button onclick="changeQty(${p.id}, 1)" class="w-7 h-7 rounded-lg bg-white/20 font-extrabold text-sm flex items-center justify-center">+</button>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // --- KERANJANG BELANJA ---
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1, note: '' });
+      }
+      saveCart();
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      renderCartModalItems();
+    }
+
+    function saveCart() {
+      localStorage.setItem('js_cart', JSON.stringify(cart));
+      renderProducts();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      const bar = document.getElementById('cart-bar');
+      if (totalQty > 0) {
+        bar.classList.remove('hidden');
+        document.getElementById('cart-badge').textContent = totalQty;
+        document.getElementById('cart-total-bar').textContent = formatRp(totalPrice);
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    // --- CUSTOM TITIPAN (ISI SENDIRI) ---
+    function openCustomModal() {
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('custom-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('custom-name').value.trim();
+      const price = parseInt(document.getElementById('custom-price').value) || 0;
+      const note = document.getElementById('custom-note').value.trim();
+
+      cart.push({
+        id: Date.now(),
+        name: `[Titip Bebas] ${name}`,
+        price: price,
+        qty: 1,
+        note: note
+      });
+
+      saveCart();
+      e.target.reset();
+      closeModal('custom-modal');
+      openCartModal();
+    });
+
+    // --- MODAL KERANJANG & CHECKOUT WHATSAPP ---
+    function openCartModal() {
+      renderCartModalItems();
+      document.getElementById('cart-modal').classList.remove('hidden');
+    }
+
+    function renderCartModalItems() {
+      const list = document.getElementById('cart-items-list');
+      list.innerHTML = '';
+
+      if (cart.length === 0) {
+        list.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">Keranjang masih kosong.</p>`;
+        document.getElementById('cart-modal-total').textContent = 'Rp 0';
+        return;
+      }
+
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price * item.qty;
+        list.innerHTML += `
+          <div class="flex items-center justify-between bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            <div class="pr-2">
+              <h4 class="text-xs font-bold text-slate-800">${item.name}</h4>
+              ${item.note ? `<p class="text-[10px] text-slate-500 italic">Catatan: ${item.note}</p>` : ''}
+              <p class="text-xs font-extrabold text-emerald-600 mt-0.5">${formatRp(item.price * item.qty)}</p>
+            </div>
+            <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2 py-1">
+              <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 font-extrabold text-slate-600">-</button>
+              <span class="text-xs font-extrabold text-slate-800 w-4 text-center">${item.qty}</span>
+              <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 font-extrabold text-emerald-600">+</button>
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById('cart-modal-total').textContent = formatRp(total);
+    }
+
+    function checkoutToWhatsApp() {
+      if (cart.length === 0) return alert('Keranjang masih kosong!');
+      const addr = document.getElementById('checkout-address').value.trim() || user.address;
+
+      let total = 0;
+      let itemsText = '';
+      cart.forEach((item, i) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        itemsText += `${i + 1}. *${item.name}* (${item.qty}x) = ${formatRp(sub)}\n`;
+        if (item.note) itemsText += `   _Catatan: ${item.note}_\n`;
+      });
+
+      const message =
+`Halo *JASTIPSKUY*! 👋
+Saya mau titip pesan dong (#Magerjastipbae):
+
+*Data Pemesan:*
+• Nama: ${user.name}
+• No. WA: +${user.wa}
+• Alamat Antar: ${addr}
+
+*Rincian Titipan:*
+${itemsText}
+*Total Estimasi: ${formatRp(total)}*
+_(Belum termasuk ongkir desa)_
+
+Mohon segera diproses ya Min/Kurir. Terima kasih! 🙏`;
+
+      const waUrl = `https://wa.me/${settings.adminWa}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // --- INFO KURIR ---
+    function updateCourierInfoUI() {
+      document.getElementById('info-courier-name').textContent = settings.courierName;
+      document.getElementById('info-courier-wa').textContent = '+' + settings.adminWa;
+      document.getElementById('info-hours').textContent = settings.hours;
+      document.getElementById('info-fee').textContent = settings.fee;
+      document.getElementById('info-desc').textContent = settings.desc;
+    }
+
+    function openCourierModal() {
+      updateCourierInfoUI();
+      document.getElementById('courier-modal').classList.remove('hidden');
+    }
+
+    function chatCourierDirect() {
+      const text = `Halo Admin *JASTIPSKUY*, saya ${user ? user.name : 'Warga Desa'} mau tanya info jasa titip.`;
+      window.open(`https://wa.me/${settings.adminWa}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // --- PROFIL USER ---
+    function openUserModal() {
+      document.getElementById('prof-name').textContent = user.name;
+      document.getElementById('prof-wa').textContent = '+' + user.wa;
+      document.getElementById('prof-addr').textContent = user.address;
+      document.getElementById('user-modal').classList.remove('hidden');
+    }
+
+    // --- PANEL ADMIN & UPLOAD GAMBAR ---
+    function openAdminGate() {
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-gate-modal').classList.remove('hidden');
+    }
+
+    function verifyAdminPin() {
+      const inputPin = document.getElementById('admin-pin-input').value;
+      if (inputPin === settings.pin) {
+        closeModal('admin-gate-modal');
+        openAdminPanel();
+      } else {
+        alert('PIN Admin Salah!');
+      }
+    }
+
+    function openAdminPanel() {
+      renderAdminProducts();
+      renderAdminBanners();
+      loadSettingsForm();
+      document.getElementById('admin-panel-modal').classList.remove('hidden');
+    }
+
+    function switchAdminTab(tab) {
+      ['produk', 'banner', 'kurir'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-btn-${t}`);
+        btn.classList.remove('text-emerald-600', 'border-b-2', 'border-emerald-600');
+        btn.classList.add('text-slate-400');
+      });
+      document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-btn-${tab}`);
+      activeBtn.classList.add('text-emerald-600', 'border-b-2', 'border-emerald-600');
+      activeBtn.classList.remove('text-slate-400');
+    }
+
+    // Helper Konversi File Gambar ke Base64
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // CRUD Produk Admin
+    document.getElementById('admin-product-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-prod-id').value;
+      const name = document.getElementById('prod-name').value.trim();
+      const price = parseInt(document.getElementById('prod-price').value);
+      const category = document.getElementById('prod-cat').value;
+      const fileInput = document.getElementById('prod-img-file');
+      let imgData = document.getElementById('prod-img-base64').value;
+
+      if (fileInput.files && fileInput.files[0]) {
+        imgData = await fileToBase64(fileInput.files[0]);
+      } else if (!imgData) {
+        imgData = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80';
+      }
+
+      if (editId) {
+        const idx = products.findIndex(p => p.id == editId);
+        if (idx !== -1) {
+          products[idx] = { id: Number(editId), name, price, category, image: imgData };
+        }
+      } else {
+        products.unshift({ id: Date.now(), name, price, category, image: imgData });
+      }
+
+      localStorage.setItem('js_products', JSON.stringify(products));
+      resetProductForm();
+      renderAdminProducts();
+      renderProducts();
+      alert('Produk berhasil disimpan!');
+    });
+
+    function renderAdminProducts() {
+      const container = document.getElementById('admin-product-list');
+      container.innerHTML = '';
+      products.forEach(p => {
+        container.innerHTML += `
+          <div class="bg-white p-2.5 rounded-2xl border border-slate-100 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <img src="${p.image}" class="w-12 h-12 rounded-xl object-cover bg-slate-100" />
+              <div>
+                <h5 class="text-xs font-bold text-slate-800">${p.name}</h5>
+                <p class="text-[11px] font-extrabold text-emerald-600">${formatRp(p.price)} • <span class="uppercase text-slate-400">${p.category}</span></p>
+              </div>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="editProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-700 text-[11px] font-bold">Edit</button>
+              <button onclick="deleteProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-bold">Hapus</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function editProduct(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('form-prod-title').textContent = 'Edit Produk';
+      document.getElementById('edit-prod-id').value = p.id;
+      document.getElementById('prod-name').value = p.name;
+      document.getElementById('prod-price').value = p.price;
+      document.getElementById('prod-cat').value = p.category;
+      document.getElementById('prod-img-base64').value = p.image;
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+    }
+
+    function resetProductForm() {
+      document.getElementById('form-prod-title').textContent = '+ Tambah Produk Baru';
+      document.getElementById('admin-product-form').reset();
+      document.getElementById('edit-prod-id').value = '';
+      document.getElementById('prod-img-base64').value = '';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    function deleteProduct(id) {
+      if (!confirm('Hapus produk ini?')) return;
+      products = products.filter(p => p.id !== id);
+      localStorage.setItem('js_products', JSON.stringify(products));
+      renderAdminProducts();
+      renderProducts();
+    }
+
+    // Kelola Banner Admin
+    document.getElementById('admin-banner-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('banner-title').value.trim();
+      const fileInput = document.getElementById('banner-img-file');
+      if (!fileInput.files || !fileInput.files[0]) return;
+
+      const imgData = await fileToBase64(fileInput.files[0]);
+      banners.push({ id: Date.now(), title, subtitle: 'JastipSkuy Desa', image: imgData });
+      localStorage.setItem('js_banners', JSON.stringify(banners));
+      e.target.reset();
+      renderAdminBanners();
+      renderBanners();
+      alert('Banner baru ditambahkan!');
+    });
+
+    function renderAdminBanners() {
+      const list = document.getElementById('admin-banner-list');
+      list.innerHTML = '';
+      banners.forEach((b, idx) => {
+        list.innerHTML += `
+          <div class="bg-white p-2.5 rounded-2xl border border-slate-100 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <img src="${b.image}" class="w-16 h-10 rounded-xl object-cover" />
+              <span class="text-xs font-bold text-slate-700 line-clamp-1">${b.title}</span>
+            </div>
+            ${banners.length > 1 ? `
+              <button onclick="deleteBanner(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-bold">Hapus</button>
+            ` : '<span class="text-[10px] text-slate-400">Utama</span>'}
+          </div>
+        `;
+      });
+    }
+
+    function deleteBanner(idx) {
+      banners.splice(idx, 1);
+      currentSlide = 0;
+      localStorage.setItem('js_banners', JSON.stringify(banners));
+      renderAdminBanners();
+      renderBanners();
+    }
+
+    // Pengaturan Kurir Admin
+    function loadSettingsForm() {
+      document.getElementById('set-wa').value = settings.adminWa;
+      document.getElementById('set-name').value = settings.courierName;
+      document.getElementById('set-hours').value = settings.hours;
+      document.getElementById('set-fee').value = settings.fee;
+      document.getElementById('set-desc').value = settings.desc;
+      document.getElementById('set-pin').value = settings.pin;
+    }
+
+    document.getElementById('admin-settings-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      settings = {
+        adminWa: document.getElementById('set-wa').value.trim().replace(/^0+/, '62'),
+        courierName: document.getElementById('set-name').value.trim(),
+        hours: document.getElementById('set-hours').value.trim(),
+        fee: document.getElementById('set-fee').value.trim(),
+        desc: document.getElementById('set-desc').value.trim(),
+        pin: document.getElementById('set-pin').value.trim()
+      };
+      localStorage.setItem('js_settings', JSON.stringify(settings));
+      updateCourierInfoUI();
+      alert('Pengaturan Admin & Nomor WA berhasil disimpan!');
+    });
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
